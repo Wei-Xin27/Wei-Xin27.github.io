@@ -324,9 +324,11 @@ $(document).on("click tap", "#btn-bz-排八字", function () {
 
         導入命盤提示(八字命盤);
         更新刑沖合會提示(八字命盤, false, false); //命盤原局；大運、流年要點選後才啟動
+        if(輸入曆法 != "干支曆") 命盤寫入網址(輸入資料);  //把排盤的輸入資料放到網址，網址可直接重開同一個命盤
         性格論斷函式(八字命盤); //判斷個性
 
         $("#btn-經典參考").show();
+        $("#btn-刑沖合會提示").show();
         $("#ref-經典參考").html(經典參考函式(八字命盤, "PanelGroup"));
         $("#DivRotQuote").hide();
 
@@ -859,3 +861,73 @@ function 導入命盤提示(命盤){
 
     $("#mpxs-命盤提示").html(Array2UnorderedList(命盤提示內容, "命盤提示"));
 }
+
+// ***************************************************************************
+// ******************* 排盤輸入資料 <-> 網址 (?y=1986&m=11&d=26...) *****************
+// ***************************************************************************
+// 網址只記「西曆」生日（農曆已轉成西曆）：y年 m月 d日 h時 mi分 g性別 n姓名 c城市
+//   yz夜子時 jq節氣用區域時間 ts節氣用軌道太陽時 f命盤格式 v命盤顯示（運星,納音,神煞,流月,小運）
+var 網址命盤顯示選項 = ["運星", "納音", "神煞", "流月", "小運"];
+
+function 命盤寫入網址(輸入資料) {
+    if (typeof URLSearchParams === "undefined" || !window.history || !history.replaceState) return;
+    try {
+        var q = new URLSearchParams(location.search);  //保留網址原有的其他參數，比方 lang
+        q.set("y", 輸入資料.年);
+        q.set("m", 輸入資料.月);
+        q.set("d", 輸入資料.日);
+        q.set("h", 輸入資料.時);
+        q.set("mi", 輸入資料.分);
+        q.set("g", 輸入資料.性別);
+        if (輸入資料.姓名 != "") q.set("n", 輸入資料.姓名); else q.delete("n");
+        q.set("c", 輸入資料.城市);
+        q.set("yz", 輸入資料.夜子時 ? 1 : 0);
+        q.set("jq", 輸入資料.節氣用區域時間 ? 1 : 0);
+        q.set("ts", 輸入資料.節氣用軌道太陽時 ? 1 : 0);
+        q.set("f", 輸入資料.八字盤格式);
+        var 顯示 = [];
+        for (var i = 0; i < 網址命盤顯示選項.length; i++) if (getCheckboxStatus("mp-bz-chk-" + 網址命盤顯示選項[i])) 顯示.push(網址命盤顯示選項[i]);
+        q.set("v", 顯示.join(","));
+        history.replaceState(null, "", location.pathname + "?" + q.toString() + location.hash);
+    } catch (e) {}  //例如 file:// 不允許改網址，不影響排盤
+}  // end function 命盤寫入網址
+
+
+function 由網址還原命盤() {
+    if (typeof URLSearchParams === "undefined") return;
+    var q = new URLSearchParams(location.search);
+    if (!q.has("y") || !q.has("m") || !q.has("d")) return;  //網址沒有排盤資料
+
+    function 設定下拉(id, 值) {  //只接受下拉選單裡有的值
+        if (值 === null) return true;
+        var 符合 = $("#" + id + " option").filter(function () { return this.value === 值; });
+        if (符合.length == 0) return false;
+        $("#" + id).val(值);
+        return true;
+    }
+
+    // 年月日時必須有效才排盤
+    if (!設定下拉("mp-bz-輸入年", q.get("y")) || !設定下拉("mp-bz-輸入月", q.get("m")) || !設定下拉("mp-bz-輸入日", q.get("d")) ||
+        !設定下拉("mp-bz-輸入時", q.get("h") === null ? "12" : q.get("h"))) return;
+    設定下拉("mp-bz-輸入分", q.get("mi"));
+    設定下拉("mp-bz-City", q.get("c"));
+    設定下拉("mp-bz-命盤格式", q.get("f"));
+    $("#mp-bz-命盤格式").trigger("change");
+
+    $("#mp-bz-輸性曆法西曆").prop("checked", true);
+    $("input[name=mp-bz-輸入性別]").each(function () { if (this.value === q.get("g")) this.checked = true; });
+    if (q.has("n")) $("#mp-bz-輸入姓名").val(q.get("n"));
+    if (q.has("yz")) $("#mp-bz-chk-夜子時").prop("checked", q.get("yz") == "1");
+    if (q.has("jq")) $("#mp-bz-chk-節氣轉換區域").prop("checked", q.get("jq") == "1");
+    if (q.has("ts")) $("#mp-bz-chk-節氣轉真太陽時").prop("checked", q.get("ts") == "1");
+    if (q.has("v")) {
+        var 顯示 = q.get("v").split(",");
+        for (var i = 0; i < 網址命盤顯示選項.length; i++) $("#mp-bz-chk-" + 網址命盤顯示選項[i]).prop("checked", $.inArray(網址命盤顯示選項[i], 顯示) >= 0);
+    }
+
+    $("#btn-bz-排八字").trigger("click");
+}  // end function 由網址還原命盤
+
+$(function () { 由網址還原命盤(); });  //所有 script 載入後，網址有排盤資料就直接排盤
+
+
