@@ -41,6 +41,7 @@ function 八字命盤初始(){
     $("#app-十神格個性").html(十神格局個性速查());
 	$("#app-神煞速查").html(神煞速查());
     $("#app-六十甲子").html(六十甲子速查());
+    $("#app-十二長生").html(十二長生速查());
     $("#ref-八字流年表").html(Gen_流年表格());
 
     $("#DivRotQuote").show();  //show rotating quotes
@@ -58,6 +59,7 @@ function 八字命盤初始(){
     $("#btn-經典參考").hide();
     $("#btn-刑沖合會提示").hide();
     $("#btn-六十甲子").hide();
+    $("#btn-十二長生").hide();
 
     // ******** Get Browser & IP Info *********
     var systeminfo = $.pgwBrowser();
@@ -97,6 +99,7 @@ function GenAppMenu(){
 	AppMenuContent.push('<button id="btn-八字流年表" style="margin-right: 5px;" class="btn btn-info" data-toggle="collapse" data-target="#ref-八字流年表">流年表</button>');
     AppMenuContent.push('<button id="btn-刑沖合會提示" style="margin-right: 5px;" class="btn btn-info" data-toggle="collapse" data-target="#mpxs-刑沖合會提示">刑沖合會</button>');
     AppMenuContent.push('<button id="btn-六十甲子" style="margin-right: 5px;" class="btn btn-info" data-toggle="collapse" data-target="#app-六十甲子">六十甲子</button>');
+    AppMenuContent.push('<button id="btn-十二長生" style="margin-right: 5px;" class="btn btn-info" data-toggle="collapse" data-target="#app-十二長生">十二長生</button>');
 
     AppMenuContent.push('</div>');
     AppMenuContent.push('</div>');

@@ -331,6 +331,8 @@ $(document).on("click tap", "#btn-bz-排八字", function () {
         $("#btn-刑沖合會提示").show();
         $("#btn-六十甲子").show();
         更新六十甲子(八字命盤);
+        $("#btn-十二長生").show();
+        更新十二長生(八字命盤);
         $("#ref-經典參考").html(經典參考函式(八字命盤, "PanelGroup"));
         $("#DivRotQuote").hide();
 
