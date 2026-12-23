@@ -24,7 +24,7 @@ function 神煞速查() {
     var html = '<div class="sh-panel" id="sh-panel"><div class="sh-main-title">神煞　四柱現象</div>';
     html += '<div class="sh-intro">神煞出現在不同柱位，所主的人事與時期不同：' +
         '年柱＝祖上、早年；月柱＝父母兄弟、事業、青年；日柱＝自身、配偶、中年；時柱＝子女、晚年。' +
-        '大運、流年遇到同樣的神煞，應在該運、該年。<br>（吉凶要看喜忌與組合，神煞僅作輔助，說法各派略有出入。）</div>';
+        '大運、流年遇到同樣的神煞，應在該運、該年。<br>（吉凶要看喜忌與組合，神煞僅作輔助，說法各派略有出入。標示「非本位」的欄位，是該神煞傳統上只取其他柱，此處的說明僅作參考。）</div>';
     html += '<div id="sh-命盤" class="sh-mine"></div>';
     html += '<div id="sh-運" class="sh-run"></div>';
 
@@ -45,8 +45,10 @@ function 神煞速查() {
             '<div class="sh-body"><div class="sh-line"><em>起法</em>' + e.起法 + '</div>' +
             '<div class="sh-line"><em>含義</em>' + e.義 + '</div><div class="sh-pos">';
         for (var p = 0; p < 4; p++) {
-            html += '<div class="sh-pos-cell' + (e.位[p] === null ? ' sh-na' : '') + '" data-p="' + p + '"><b>' + 神煞面板四柱名[p] + '柱</b>' +
-                (e.位[p] === null ? '<span>不論此柱</span>' : '<span>' + e.位[p] + '</span>') + '</div>';
+            var 文 = (e.位[p] === null) ? "不論此柱" : e.位[p];
+            var 非本位 = (e.位[p] === null) || (文.indexOf("非本位") == 0);
+            html += '<div class="sh-pos-cell' + (非本位 ? ' sh-na' : '') + '" data-p="' + p + '"><b>' + 神煞面板四柱名[p] + '柱' + (非本位 ? '（非本位）' : '') + '</b>' +
+                '<span>' + 文.replace(/^非本位：/, "") + '</span></div>';
         }
         html += '</div></div></details>';
     }
