@@ -703,3 +703,44 @@ TableCaptionCSS{
 .hx-sep { color: #aab2bb; font-size: 12px; }
 .hx-note { font-size: 12px; color: #6b7480; }
 .hx-empty { padding: 4px 0 2px; font-size: 13px; color: #9aa3ad; }
+
+/* ===== 六十甲子：卦象・干支暗合 ===== */
+.jz-panel { background: #fff; border: 1px solid #e3e6ea; border-radius: 8px; padding: 12px 14px 14px; font-size: 14px; box-shadow: 0 1px 3px rgba(0,0,0,.06); text-align: left; }
+.jz-main-title { font-size: 16px; font-weight: bold; color: #333; }
+.jz-intro { font-size: 12px; color: #6b7480; margin: 2px 0 8px; }
+.jz-mine { display: none; margin-bottom: 10px; padding: 8px 10px 10px; background: #f6f9ff; border-left: 4px solid #4a7bd0; border-radius: 0 6px 6px 0; }
+.jz-mine-title { font-weight: bold; color: #333; margin-bottom: 6px; }
+.jz-mine-grid { display: flex; gap: 8px; }
+.jz-mine-card { flex: 1 1 0; min-width: 0; background: #fff; border: 1px solid #dde1e6; border-radius: 6px; padding: 6px 8px; text-align: center; }
+.jz-mine-card.jz-day { border-color: #4a7bd0; box-shadow: 0 0 0 1px #4a7bd0 inset; }
+.jz-mine-pos { font-size: 12px; color: #8a949e; }
+.jz-mine-gz b { font-size: 22px; }
+.jz-mine-gua { display: flex; align-items: center; justify-content: center; margin: 4px 0; }
+.jz-mine-gua .jz-gua-sub { display: none; }
+.jz-mine-am { display: flex; flex-direction: column; gap: 3px; align-items: center; }
+.jz-filter-bar { display: flex; align-items: center; gap: 6px; margin: 4px 0 8px; font-size: 12px; color: #6b7480; }
+.jz-filter { padding: 1px 10px; border-radius: 10px; background: #eceff3; color: #555; text-decoration: none; }
+.jz-filter:hover { background: #dfe4ea; text-decoration: none; }
+.jz-filter.jz-on { background: #4a7bd0; color: #fff; }
+.jz-table { width: 100%; border-collapse: collapse; }
+.jz-table th { font-size: 12px; font-weight: normal; color: #8a949e; text-align: left; padding: 2px 6px; border-bottom: 1px solid #e3e6ea; }
+.jz-table td { padding: 5px 6px; border-bottom: 1px dashed #e9ecef; vertical-align: middle; }
+.jz-xun td { padding: 4px 8px; font-size: 12px; font-weight: bold; color: #555; background: #eef1f5; border-bottom: none; }
+.jz-gz { white-space: nowrap; }
+.jz-gz b { font-size: 20px; }
+.jz-who em { font-style: normal; font-size: 11px; color: #fff; background: #4a7bd0; border-radius: 8px; padding: 0 6px; margin-left: 3px; vertical-align: 3px; }
+.jz-ny { font-size: 12px; color: #6b7480; white-space: nowrap; }
+.jz-gua-cell { white-space: nowrap; }
+.jz-gua { display: inline-block; width: 22px; vertical-align: middle; margin-right: 8px; }
+.jz-gua i { display: block; height: 3px; margin: 1px 0; background: #444; }
+.jz-gua i.yin { background: linear-gradient(90deg, #444 40%, transparent 40%, transparent 60%, #444 60%); }
+.jz-gua-text { display: inline-block; vertical-align: middle; }
+.jz-gua-name { display: block; font-weight: bold; color: #333; }
+.jz-gua-sub { display: block; font-size: 11px; color: #8a949e; }
+.jz-am { display: inline-block; margin: 1px 4px 1px 0; padding: 0 8px; border-radius: 10px; font-size: 12px; color: #fff; background: #3a9d5d; white-space: nowrap; }
+.jz-am i { font-style: normal; font-size: 11px; margin-left: 4px; opacity: .85; }
+.jz-am-中氣 { background: #5aa6b8; }
+.jz-am-餘氣 { background: #9aa5b1; }
+.jz-none { color: #c3c9d0; }
+.jz-row.jz-hit { background: #f1f6ff; }
+.jz-row.jz-hit td:first-child { box-shadow: 3px 0 0 #4a7bd0 inset; }
