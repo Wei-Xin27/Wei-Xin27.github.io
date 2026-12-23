@@ -26,6 +26,7 @@ function 神煞速查() {
         '年柱＝祖上、早年；月柱＝父母兄弟、事業、青年；日柱＝自身、配偶、中年；時柱＝子女、晚年。' +
         '大運、流年遇到同樣的神煞，應在該運、該年。<br>（吉凶要看喜忌與組合，神煞僅作輔助，說法各派略有出入。）</div>';
     html += '<div id="sh-命盤" class="sh-mine"></div>';
+    html += '<div id="sh-運" class="sh-run"></div>';
 
     html += '<div class="sh-filter-bar"><span>類別：</span>' +
         '<a href="javascript:void(0)" class="sh-filter sh-on" data-f="all">全部</a>';
@@ -103,8 +104,51 @@ function 更新神煞速查(命盤) {
             $項.find(".sh-hitpos").html(標.length ? '<em>' + 標.join("・") + '</em>' : '<em>命盤</em>');
         }
     });
+    更新神煞速查運(命盤, false, false);   // 大運、流年要點選後才顯示
     神煞面板套用篩選();
 }  // end function 更新神煞速查
+
+
+// 大運、流年啟動的神煞：大運、流年干支對原局四柱（日干、年支、日支、月支等）所起的神煞
+var 神煞面板運語 = {
+    "吉": "此期得此星之助，宜把握時機。",
+    "中": "此期有變動，吉凶要看是否為喜用神。",
+    "凶": "此期易應其凶象，宜提前防範，並看是否被合沖化解。"
+};
+
+function 神煞面板運組(標題, 干支, 名單, 色) {
+    var html = '<div class="sh-run-group sh-run-' + 色 + '"><div class="sh-mine-head"><b>' + 標題 + '</b><small>' + 干支 + '</small></div>';
+    var 有 = 0;
+    for (var i = 0; i < 名單.length; i++) {
+        var e = 神煞面板條目(名單[i]);
+        if (e === null) continue;
+        有++;
+        html += '<div class="sh-mine-item">' + 神煞面板標籤(名單[i], e.吉凶) + '<span>' + e.義.split("。")[0] + '。' + 神煞面板運語[e.吉凶] + '</span></div>';
+    }
+    if (有 == 0) html += '<div class="sh-mine-none">無神煞</div>';
+    return html + '</div>';
+}
+
+function 神煞面板空組(標題, 提示, 色) {
+    return '<div class="sh-run-group sh-run-' + 色 + '"><div class="sh-mine-head"><b>' + 標題 + '</b></div><div class="sh-mine-none">' + 提示 + '</div></div>';
+}
+
+function 更新神煞速查運(命盤, 選擇大運, 選擇流年) {
+    if ($("#sh-運").length == 0) return;
+    var 有效 = function (干支) { return 干支 && 神煞規則天干.indexOf(String(干支).charAt(0)) >= 0 && 神煞規則地支.indexOf(String(干支).charAt(1)) >= 0; };
+    var 大運 = null, 流年 = null;
+    if (選擇大運) 大運 = String(命盤.大運[命盤.運行.大運數].干支);
+    if (選擇大運 && 選擇流年 && 命盤.運行.大運流年數 !== "") 流年 = String(命盤.大運[命盤.運行.大運數].流年[命盤.運行.大運流年數].干支);
+
+    var html = '<div class="sh-mine-title">大運、流年啟動的神煞</div>';
+    if (大運 === null) html += 神煞面板空組("大運啟動", "點選大運後顯示", "大運");
+    else if (!有效(大運)) html += 神煞面板空組("大運啟動", "尚未起運，沒有大運干支", "大運");
+    else html += 神煞面板運組("大運啟動", 大運 + "大運", 流運神煞(命盤, 大運, "大運"), "大運");
+
+    if (流年 === null) html += 神煞面板空組("流年啟動", (大運 === null || !有效(大運)) ? "選擇大運後，點選流年顯示" : "點選流年後顯示", "流年");
+    else html += 神煞面板運組("流年啟動", 流年 + "流年", 流運神煞(命盤, 流年, "流年"), "流年");
+    $("#sh-運").html(html).show();
+}  // end function 更新神煞速查運
 
 
 function 神煞面板套用篩選() {

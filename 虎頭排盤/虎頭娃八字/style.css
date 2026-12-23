@@ -816,4 +816,8 @@ TableCaptionCSS{
 .sh-pos-cell b { display: block; font-size: 11px; color: #8a949e; font-weight: normal; }
 .sh-pos-cell.sh-na { color: #b4bcc4; background: #fff; }
 .sh-pos-cell.sh-hit-cell { background: #dbe8ff; color: #1f3d73; border-color: #b5ccf5; }
+.sh-run { display: none; margin-bottom: 10px; padding: 8px 10px 4px; background: #fffaf2; border-left: 4px solid #e8a33d; border-radius: 0 6px 6px 0; }
+.sh-run-group { background: #fff; border: 1px solid #dde1e6; border-left: 4px solid #999; border-radius: 6px; padding: 6px 8px; margin-bottom: 6px; }
+.sh-run-大運 { border-left-color: #e8a33d; }
+.sh-run-流年 { border-left-color: #2aa198; }
 

@@ -484,6 +484,7 @@ $(document).on("click touchstart", ".大運干支格", function () {
 	    //$("#mpxs-流月" + i + "干支").prop('title', "");
 	} //end for 流月
 	更新刑沖合會提示(八字命盤, true, false); //大運啟動
+	更新神煞速查運(八字命盤, true, false);
 });  // end 大運格子 on click
 
 
@@ -583,6 +584,7 @@ $(document).on("click touchstart", ".流年干支格子", function () {
     $("#App-流年神煞").html(流年神煞矩陣.join("<br><br>"));
     */
     更新刑沖合會提示(八字命盤, true, true); //流年啟動
+    更新神煞速查運(八字命盤, true, true);
 });  // end 流年格子 on click
 
 
