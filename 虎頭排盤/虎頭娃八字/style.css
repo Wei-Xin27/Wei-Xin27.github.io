@@ -820,4 +820,14 @@ TableCaptionCSS{
 .sh-run-group { background: #fff; border: 1px solid #dde1e6; border-left: 4px solid #999; border-radius: 6px; padding: 6px 8px; margin-bottom: 6px; }
 .sh-run-大運 { border-left-color: #e8a33d; }
 .sh-run-流年 { border-left-color: #2aa198; }
+.sh-m { font-size: 10px; margin-left: 1px; cursor: help; font-weight: bold; }
+.sh-m-轉, .sh-m-up { color: #1e8e4e; }
+.sh-m-轉 { color: #8e5bb5; }
+.sh-m-解 { color: #d49a00; }
+.sh-m-down { color: #d9534f; }
+.sh-legend { margin-top: 4px; font-size: 9px; line-height: 1.5; font-weight: normal; color: #6b7480; }
+.sh-legend span { font-weight: bold; }
+.sh-line-m { color: #5a3d7a; }
+.sh-line-m em { color: #8e5bb5; }
+.sh-mine-item .sh-m { margin-left: 4px; font-weight: normal; }
 
